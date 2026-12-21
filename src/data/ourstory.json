@@ -1,0 +1,152 @@
+{
+  "title": "Our Story",
+  "description": "Technology changes the way people work. Our purpose is to help businesses prepare their systems and their teams for that change.",
+  "image": {
+    "src": "/images/sunset.jpg",
+    "alt": "Chicago skyline at dusk",
+    "fallback": "/images/fallback.svg"
+  },
+  "seo": {
+    "title": "Our Story | TrueBegins",
+    "description": "Technology changes the way people work. Our purpose is to help businesses prepare their systems and their teams for that change.",
+    "canonicalPath": "/our-story",
+    "ogImage": "/images/sunset.jpg"
+  },
+  "isDemo": true,
+  "chapters": [
+    {
+      "id": "journey",
+      "label": "Company Journey",
+      "path": "/our-story/journey",
+      "icon": "Milestone",
+      "title": "Company Journey",
+      "description": "Our work begins with a business problem, from slow applications to gaps in a hiring pipeline.",
+      "image": {
+        "src": "/images/office.jpg",
+        "alt": "Shared studio with high windows",
+        "fallback": "/images/fallback.svg"
+      },
+      "sections": [
+        {
+          "id": "0",
+          "title": "Company Journey",
+          "description": "Engineers map the systems involved while workforce specialists identify the skills people need to operate them."
+        }
+      ],
+      "seo": {
+        "title": "Company Journey | TrueBegins",
+        "description": "Our work begins with a business problem, from slow applications to gaps in a hiring pipeline.",
+        "canonicalPath": "/our-story/journey",
+        "ogImage": "/images/office.jpg"
+      }
+    },
+    {
+      "id": "mission-vision",
+      "label": "Mission & Vision",
+      "path": "/our-story/mission-vision",
+      "icon": "Target",
+      "title": "Mission & Vision",
+      "description": "Draft principles for company review.",
+      "image": {
+        "src": "/images/skyline.jpg",
+        "alt": "London and the Thames from above",
+        "fallback": "/images/fallback.svg"
+      },
+      "sections": [
+        {
+          "id": "0",
+          "title": "Mission",
+          "description": "To empower businesses and individuals through innovative technology, reliable workforce solutions, and professional development services that address evolving organizational challenges."
+        },
+        {
+          "id": "1",
+          "title": "Vision",
+          "description": "To become a trusted technology and human resource solutions provider, enabling organizations to achieve sustainable growth through innovation, collaboration, and continuous improvement."
+        },
+        {
+          "id": "2",
+          "title": "Core values",
+          "description": "Integrity · Innovation · Reliability · Collaboration · Professional Excellence · Client-Focused Service"
+        }
+      ],
+      "seo": {
+        "title": "Mission & Vision | TrueBegins",
+        "description": "Draft principles for company review.",
+        "canonicalPath": "/our-story/mission-vision",
+        "ogImage": "/images/skyline.jpg"
+      }
+    },
+    {
+      "id": "milestones",
+      "label": "Product innovation",
+      "path": "/our-story/milestones",
+      "icon": "Milestone",
+      "title": "Product innovation",
+      "description": "We explore ways to connect recruitment and day-to-day HR work.",
+      "image": {
+        "src": "/images/city.jpg",
+        "alt": "City avenue at twilight",
+        "fallback": "/images/fallback.svg"
+      },
+      "sections": [
+        {
+          "id": "0",
+          "title": "Product innovation",
+          "description": "The PPLSYNC concept brings a candidate record through onboarding into employee operations, reducing duplicate entry."
+        }
+      ],
+      "seo": {
+        "title": "Product innovation | TrueBegins",
+        "description": "We explore ways to connect recruitment and day-to-day HR work.",
+        "canonicalPath": "/our-story/milestones",
+        "ogImage": "/images/city.jpg"
+      }
+    },
+    {
+      "id": "culture",
+      "label": "Workplace culture",
+      "path": "/our-story/culture",
+      "icon": "UsersRound",
+      "title": "Workplace culture",
+      "description": "Shared reviews bring engineering, operations and hiring teams together.",
+      "image": {
+        "src": "/images/learn.jpg",
+        "alt": "Coworkers in a workshop",
+        "fallback": "/images/fallback.svg"
+      },
+      "sections": [
+        {
+          "id": "0",
+          "title": "Workplace culture",
+          "description": "Learning happens through paired work, feedback and practical training."
+        }
+      ],
+      "seo": {
+        "title": "Workplace culture | TrueBegins",
+        "description": "Shared reviews bring engineering, operations and hiring teams together.",
+        "canonicalPath": "/our-story/culture",
+        "ogImage": "/images/learn.jpg"
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/meeting.jpg",
+      "alt": "Team at a whiteboard session",
+      "fallback": "/images/fallback.svg"
+    },
+    {
+      "src": "/images/office.jpg",
+      "alt": "Shared studio with high windows",
+      "fallback": "/images/fallback.svg"
+    },
+    {
+      "src": "/images/people.jpg",
+      "alt": "Colleagues comparing notes on their laptops",
+      "fallback": "/images/fallback.svg"
+    }
+  ],
+  "future": "We aim to connect cloud operations with practical training so that teams can maintain and improve the tools they adopt.",
+  "futureTitle": "Future direction",
+  "galleryTitle": "Inside the studio"
+}

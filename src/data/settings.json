@@ -1,0 +1,20 @@
+{
+  "application": {
+    "name": "TrueBegins",
+    "version": "1.0.0",
+    "language": "en-IN",
+    "environment": "assignment"
+  },
+  "theme": {
+    "default": "system",
+    "storageKey": "tb-theme",
+    "supportedThemes": ["light", "dark"]
+  },
+  "seo": {
+    "allowIndexing": false,
+    "titleSuffix": "TrueBegins",
+    "siteUrl": "https://example.com",
+    "defaultDescription": "Business consulting, IT solutions and workforce management services."
+  },
+  "fallback": "/images/fallback.svg"
+}

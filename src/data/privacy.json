@@ -1,0 +1,33 @@
+{
+  "title": "Privacy Policy",
+  "description": "Sample policy for an academic site. This text has not received legal review.",
+  "image": {
+    "src": "/images/office.jpg",
+    "alt": "Shared studio with high windows",
+    "fallback": "/images/fallback.svg"
+  },
+  "seo": {
+    "title": "Privacy Policy | TrueBegins",
+    "description": "Sample policy for an academic site. This text has not received legal review.",
+    "canonicalPath": "/privacy-policy",
+    "ogImage": "/images/office.jpg"
+  },
+  "isDemo": true,
+  "sections": [
+    {
+      "id": "local-preferences",
+      "title": "Local preferences",
+      "description": "Your browser stores the selected theme under tb-theme. Clear site data to remove it."
+    },
+    {
+      "id": "forms",
+      "title": "Forms",
+      "description": "Entries stay in temporary page memory and are discarded after the demonstration or when you leave."
+    },
+    {
+      "id": "external-resources",
+      "title": "External resources",
+      "description": "Google Fonts receives browser requests. External links open sites with their own privacy practices."
+    }
+  ]
+}

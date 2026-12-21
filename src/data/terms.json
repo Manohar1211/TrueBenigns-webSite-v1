@@ -1,0 +1,33 @@
+{
+  "title": "Terms and Conditions",
+  "description": "Sample terms for classroom demonstration only. This text has not received legal review.",
+  "image": {
+    "src": "/images/office.jpg",
+    "alt": "Shared studio with high windows",
+    "fallback": "/images/fallback.svg"
+  },
+  "seo": {
+    "title": "Terms and Conditions | TrueBegins",
+    "description": "Sample terms for classroom demonstration only. This text has not received legal review.",
+    "canonicalPath": "/terms-and-conditions",
+    "ogImage": "/images/office.jpg"
+  },
+  "isDemo": true,
+  "sections": [
+    {
+      "id": "purpose",
+      "title": "Purpose",
+      "description": "This project illustrates a corporate website and has no official affiliation."
+    },
+    {
+      "id": "offers",
+      "title": "Offers",
+      "description": "Prices, people and events are examples. No purchase, contract or booking results from using a form."
+    },
+    {
+      "id": "external-links",
+      "title": "External links",
+      "description": "Social links are placeholders. Third-party websites control their own content."
+    }
+  ]
+}

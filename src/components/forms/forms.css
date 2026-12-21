@@ -1,0 +1,39 @@
+.tb-form :is(input:not([type="checkbox"]), textarea, select),
+.tb-tools input {
+  display: block;
+  max-width: 100%;
+  border: 1px solid var(--color-muted);
+  background: var(--color-background);
+  color: var(--color-heading);
+  border-radius: 6px;
+  padding: 12px;
+}
+.tb-form :is(input:not([type="checkbox"]), textarea, select) {
+  width: 100%;
+  margin-top: 6px;
+}
+.tb-form input[type="checkbox"] {
+  margin-right: 10px;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.tb-form [role="alert"] {
+  color: var(--color-danger);
+}
+.tb-modal {
+  margin: auto;
+  width: min(520px, 92vw);
+  max-height: 90dvh;
+  color: var(--color-text);
+}
+.tb-modal::backdrop {
+  background: var(--color-overlay);
+}
+.tb-modal h2 {
+  font-size: 26px;
+  max-width: 75%;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}

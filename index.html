@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO -->
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>TrueBegins | Business, IT & Workforce Solutions</title>
+
+    <meta
+      name="description"
+      content="Explore TrueBegins business consulting, information technology and workforce management solutions."
+    />
+
+    <meta name="author" content="TrueBegins" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#F5F7FA" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TrueBegins" />
+
+    <meta
+      property="og:title"
+      content="TrueBegins | Business, IT & Workforce Solutions"
+    />
+
+    <meta
+      property="og:description"
+      content="Business strategy, technology and workforce solutions designed to support growth."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flashing -->
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("tb-theme");
+
+          const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+            .matches
+            ? "dark"
+            : "light";
+
+          document.documentElement.dataset.theme =
+            savedTheme === "light" || savedTheme === "dark"
+              ? savedTheme
+              : systemTheme;
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <noscript> Please enable JavaScript to access this website. </noscript>
+
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

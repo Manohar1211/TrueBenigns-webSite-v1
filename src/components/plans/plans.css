@@ -1,0 +1,40 @@
+.tb-plan {
+  height: 100%;
+}
+.tb-plan.best {
+  border: 2px solid var(--color-primary);
+}
+.tb-plan strong {
+  font: 700 clamp(24px, 2.3vw, 34px) var(--font-heading);
+  color: var(--color-heading);
+}
+.tb-table {
+  overflow: auto;
+}
+.tb-table table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+.tb-table :is(td, th) {
+  padding: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+.tb-plan {
+  display: flex;
+  flex-direction: column;
+}
+.tb-plan .tb-list {
+  flex: 1;
+  padding-bottom: 20px;
+}
+.tb-plan .btn {
+  margin-top: auto;
+}
+.tb-plan.best .btn {
+  background: var(--brand);
+  color: white;
+}
+.tb-plan.best .btn:hover {
+  background: var(--brand-hover);
+}

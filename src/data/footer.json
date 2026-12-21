@@ -1,0 +1,19 @@
+{
+  "summary": "Software, IT operations, staffing and professional training. Independent review demo with no company affiliation.",
+  "newsletter": "Subscribe to Our Newsletter",
+  "submit": "Subscribe",
+  "legal": [
+    {
+      "label": "Privacy Policy",
+      "path": "/privacy-policy"
+    },
+    {
+      "label": "Terms and Conditions",
+      "path": "/terms-and-conditions"
+    }
+  ],
+  "demo": "Simulation only. Use sample details. Nothing is sent or saved.",
+  "success": "Demo complete. No information was submitted.",
+  "explore": "Explore",
+  "back": "Back to top"
+}

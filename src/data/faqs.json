@@ -1,0 +1,90 @@
+{
+  "title": "Frequently asked questions",
+  "description": "Find answers about project planning, example pricing, workshops and support.",
+  "image": {
+    "src": "/images/office.jpg",
+    "alt": "Shared studio with high windows",
+    "fallback": "/images/fallback.svg"
+  },
+  "seo": {
+    "title": "Frequently asked questions | TrueBegins",
+    "description": "Find answers about project planning, example pricing, workshops and support.",
+    "canonicalPath": "/faqs",
+    "ogImage": "/images/office.jpg"
+  },
+  "isDemo": true,
+  "items": [
+    {
+      "id": "0",
+      "title": "What services does your company offer?",
+      "description": "TrueBegins provides software development, managed IT services, cloud migration, application support, recruitment, staffing, payroll management, corporate training, and career development solutions.",
+      "category": "Services"
+    },
+    {
+      "id": "1",
+      "title": "How can your IT solutions help my business?",
+      "description": "Our solutions are tailored to meet your business requirements, improve operational efficiency, reduce unnecessary costs, and support digital transformation through modern technologies.",
+      "category": "Services"
+    },
+    {
+      "id": "2",
+      "title": "Do you provide support after project completion?",
+      "description": "We offer application maintenance, technical troubleshooting, performance optimization, and ongoing support based on the agreed project scope and service arrangement.",
+      "category": "Support"
+    },
+    {
+      "id": "3",
+      "title": "How long does it take to implement an IT solution?",
+      "description": "Implementation timelines depend on project complexity, technical requirements, integration needs, and the agreed scope. A detailed timeline is established during the consultation and planning phase.",
+      "category": "Services"
+    },
+    {
+      "id": "4",
+      "title": "Is my data secure with your solutions?",
+      "description": "We prioritize secure development practices, access controls, confidentiality, and appropriate data protection measures based on project requirements.",
+      "category": "Support"
+    },
+    {
+      "id": "5",
+      "title": "Do you provide recruitment and staffing services?",
+      "description": "Yes. Our workforce services include recruitment, manpower consultation, permanent and contract staffing, and HR operations support.",
+      "category": "Recruitment"
+    },
+    {
+      "id": "6",
+      "title": "Do you offer training for fresh graduates?",
+      "description": "Our training and career development services are designed to support students, graduates, and professionals in developing relevant technical and professional skills.",
+      "category": "Training"
+    },
+    {
+      "id": "7",
+      "title": "How can I contact TrueBegins?",
+      "description": "Use the email or phone link in the footer. This preview’s consultation form only simulates submission.",
+      "category": "Contact"
+    },
+    {
+      "id": "which-currency-is-shown",
+      "title": "Which currency is shown?",
+      "description": "Sample packages are shown in US dollars.",
+      "category": "Pricing"
+    },
+    {
+      "id": "how-does-yearly-billing-work",
+      "title": "How does yearly billing work?",
+      "description": "Yearly shows the full example cost for twelve months of support.",
+      "category": "Pricing"
+    },
+    {
+      "id": "can-i-customise-a-plan",
+      "title": "Can I customise a plan?",
+      "description": "Use the enterprise enquiry to practise describing a larger engagement.",
+      "category": "Pricing"
+    },
+    {
+      "id": "will-i-be-charged",
+      "title": "Will I be charged?",
+      "description": "No payment is taken. The enquiry runs entirely in your browser.",
+      "category": "Pricing"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "TrueBegins",
+  "legalName": "TrueBegins Pvt. Ltd.",
+  "shortName": "TB",
+  "tagline": "Human Resource Management",
+  "logo": {
+    "light": "",
+    "dark": "",
+    "alt": "TrueBegins company logo"
+  },
+  "contact": {
+    "email": "hr@truebegins.com",
+    "phone": "+91 8101864226",
+    "address": "Sri Rama Complex, 3rd Floor, 13, 5th Cross, 60 Feet Road, 6th Block, Koramangala, Bengaluru, Karnataka – 560095, India."
+  },
+  "socialLinks": [
+    {
+      "label": "LinkedIn",
+      "href": "https://in.linkedin.com/company/true-begins-pvt-ltd"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/true_begins/"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/true.begins/"
+    },
+    {
+      "label": "Twitter",
+      "href": "https://twitter.com/true_begins"
+    }
+  ],
+  "mark": "/favicon.svg",
+  "notice": "Company review demo · Illustrative imagery",
+  "website": "https://www.truebegins.com/",
+  "product": "PPLSYNC",
+  "productTagline": "Recruit, Manage, Empower: All In Sync.",
+  "stores": {
+    "Google Play": "",
+    "App Store": ""
+  },
+  "mapEmbed": ""
+}

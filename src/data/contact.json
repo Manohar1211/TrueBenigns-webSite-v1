@@ -1,0 +1,18 @@
+{
+  "title": "Contact Us",
+  "description": "For software, staffing and training enquiries, contact our Bengaluru office. Use sample details to preview a consultation.",
+  "image": {
+    "src": "/images/office.jpg",
+    "alt": "Shared studio with high windows",
+    "fallback": "/images/fallback.svg"
+  },
+  "seo": {
+    "title": "Contact Us | TrueBegins",
+    "description": "For software, staffing and training enquiries, contact our Bengaluru office. Use sample details to preview a consultation.",
+    "canonicalPath": "/contact",
+    "ogImage": "/images/office.jpg"
+  },
+  "isDemo": true,
+  "submit": "Send message",
+  "enquire": "Submit enquiry"
+}

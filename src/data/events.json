@@ -1,0 +1,112 @@
+{
+  "title": "Events",
+  "description": "Sample sessions for company review. Dates and venues are unconfirmed.",
+  "image": {
+    "src": "/images/talk.jpg",
+    "alt": "Speaker on a conference stage",
+    "fallback": "/images/fallback.svg"
+  },
+  "seo": {
+    "title": "Events | TrueBegins",
+    "description": "Sample sessions for company review. Dates and venues are unconfirmed.",
+    "canonicalPath": "/events",
+    "ogImage": "/images/talk.jpg"
+  },
+  "isDemo": true,
+  "items": [
+    {
+      "id": "Corporate Events",
+      "title": "Planning a digital rollout",
+      "slug": "planning-a-digital-rollout",
+      "category": "Corporate Events",
+      "description": "Map the people and processes affected by a new platform.",
+      "image": "architecture",
+      "highlight": "Map the people and processes affected by a new platform.",
+      "agenda": [
+        "Welcome and introductions",
+        "Map the people and processes affected by a new platform.",
+        "Group feedback and questions"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "Technical Workshops",
+      "title": "Cloud migration lab",
+      "slug": "cloud-migration-lab",
+      "category": "Technical Workshops",
+      "description": "Rehearse a migration and a rollback in a sandbox.",
+      "image": "cloud",
+      "highlight": "Rehearse a migration and a rollback in a sandbox.",
+      "agenda": [
+        "Welcome and introductions",
+        "Rehearse a migration and a rollback in a sandbox.",
+        "Group feedback and questions"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "Training Programs",
+      "title": "Practical API design",
+      "slug": "practical-api-design",
+      "category": "Training Programs",
+      "description": "Sketch an endpoint and test how it handles invalid data.",
+      "image": "training",
+      "highlight": "Sketch an endpoint and test how it handles invalid data.",
+      "agenda": [
+        "Welcome and introductions",
+        "Sketch an endpoint and test how it handles invalid data.",
+        "Group feedback and questions"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "Team Celebrations",
+      "title": "Team showcase",
+      "slug": "team-showcase",
+      "category": "Team Celebrations",
+      "description": "Share a project lesson with colleagues from another discipline.",
+      "image": "celebration",
+      "highlight": "Share a project lesson with colleagues from another discipline.",
+      "agenda": [
+        "Welcome and introductions",
+        "Share a project lesson with colleagues from another discipline.",
+        "Group feedback and questions"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "Recruitment Drives",
+      "title": "Hiring open house",
+      "slug": "hiring-open-house",
+      "category": "Recruitment Drives",
+      "description": "Practice a structured interview with a sample job brief.",
+      "image": "interview",
+      "highlight": "Practice a structured interview with a sample job brief.",
+      "agenda": [
+        "Welcome and introductions",
+        "Practice a structured interview with a sample job brief.",
+        "Group feedback and questions"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "Career Development Sessions",
+      "title": "Resume clinic",
+      "slug": "resume-clinic",
+      "category": "Career Development Sessions",
+      "description": "Turn a project description into evidence of your skills.",
+      "image": "coaching",
+      "highlight": "Turn a project description into evidence of your skills.",
+      "agenda": [
+        "Welcome and introductions",
+        "Turn a project description into evidence of your skills.",
+        "Group feedback and questions"
+      ],
+      "isDemo": true
+    }
+  ],
+  "action": "View details",
+  "register": "Register interest",
+  "related": "More events",
+  "featuredTitle": "Featured event"
+}

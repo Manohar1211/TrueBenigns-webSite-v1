@@ -1,0 +1,79 @@
+.tb-image {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+}
+.tb-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s;
+  object-position: center 35%;
+}
+.tb-image.loading {
+  animation: fade-in 0.5s;
+}
+.tb-image:not(:where(.tb-scene *)):hover img {
+  transform: scale(1.04);
+}
+.tb-pagehero {
+  padding: clamp(112px, 10vw, 156px) 0 64px;
+  background: var(--color-primary-soft);
+}
+.tb-pagehero nav,
+.tb-pagehero small {
+  display: block;
+  font-size: 14px;
+}
+.tb-pagehero nav a {
+  text-decoration: underline;
+}
+.tb-pagehero h1 {
+  font-size: clamp(36px, 4.6vw, 64px);
+}
+.tb-cta {
+  background: #0a2346;
+  color: #e0ecff;
+}
+.tb-cta h2,
+.tb-cta .btn-outline {
+  color: white;
+}
+.tb-storyhero {
+  background: #081c38;
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(130px, 15vw, 235px);
+  color: white;
+}
+.tb-storyhero h1 {
+  color: white;
+}
+.tb-storyhero .tb-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, #0001, #0003 50%, #000b);
+}
+@media (max-width: 767px) {
+  .tb-storyhero .tb-image {
+    mask-image: linear-gradient(#0001, #0004);
+  }
+}
+.tb-about-banner .tb-split {
+  display: block;
+  text-align: center;
+}
+.tb-about-banner .tb-image {
+  mask-image: linear-gradient(#0003, #0004);
+}
+.tb-about-banner p {
+  margin-inline: auto;
+}
+.tb-cta {
+  background-size: cover;
+}

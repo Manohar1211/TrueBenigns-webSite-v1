@@ -1,0 +1,33 @@
+{
+  "title": "Build Your Future With TrueBegins.",
+  "description": "Explore opportunities to develop your skills, contribute to meaningful projects, and grow in a collaborative professional environment.",
+  "image": "hiring",
+  "seo": {
+    "title": "Build Your Future With TrueBegins. | TrueBegins",
+    "description": "Explore opportunities to develop your skills, contribute to meaningful projects, and grow in a collaborative professional environment.",
+    "canonicalPath": "/careers",
+    "ogImage": "/images/hiring.webp"
+  },
+  "sections": [
+    {
+      "id": "0",
+      "title": "Technology careers",
+      "description": "Solve reliability problems, design interfaces and learn to ship changes safely."
+    },
+    {
+      "id": "1",
+      "title": "HR and recruitment",
+      "description": "Work with hiring managers to define roles and guide candidates through interviews."
+    },
+    {
+      "id": "2",
+      "title": "Internships",
+      "description": "Develop a portfolio with a scoped project, regular feedback and a final demonstration."
+    },
+    {
+      "id": "3",
+      "title": "Learning and development",
+      "description": "Explore mentoring, peer reviews and practical workshops across disciplines."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "unverified": [
+    "Coca-Cola",
+    "Adobe",
+    "HP",
+    "Dove",
+    "V&A",
+    "SAS",
+    "Zoho Corporation",
+    "Freshworks",
+    "Paytm",
+    "PhonePe",
+    "Flipkart",
+    "Myntra",
+    "Swiggy",
+    "Zomato",
+    "BYJU'S",
+    "Razorpay",
+    "Ola Cabs",
+    "RedBus",
+    "MakeMyTrip",
+    "Urban Company",
+    "Meesho",
+    "Lenskart",
+    "Nykaa",
+    "Unacademy",
+    "CRED"
+  ],
+  "statistics": [
+    {
+      "label": "Clients",
+      "value": 100,
+      "verified": false
+    },
+    {
+      "label": "Successful projects",
+      "value": 90,
+      "verified": false
+    }
+  ]
+}

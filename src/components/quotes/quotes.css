@@ -1,0 +1,24 @@
+.tb-quotes blockquote {
+  font: 600 clamp(24px, 3.2vw, 44px)/1.35 var(--font-heading);
+  letter-spacing: -0.035em;
+  max-width: 42ch;
+  color: var(--color-heading);
+}
+.tb-quotes .tb-image {
+  width: 56px;
+  border-radius: 50%;
+}
+.tb-dot {
+  padding: 10px;
+}
+.tb-dot:before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  background: var(--color-border-hover);
+  border-radius: 50%;
+}
+.tb-dot[aria-pressed="true"]:before {
+  background: var(--color-primary);
+}

@@ -1,0 +1,202 @@
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 500ms var(--ease-smooth) both;
+}
+
+.animate-fade-up {
+  animation: fade-up 700ms var(--ease-smooth) both;
+}
+
+.animate-scale-in {
+  animation: scale-in 400ms var(--ease-smooth) both;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* 3D hover effects */
+
+.card-3d {
+  transform-style: preserve-3d;
+
+  transition:
+    transform 350ms var(--ease-smooth),
+    box-shadow 350ms var(--ease-smooth);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-3d:hover {
+    transform: perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-6px);
+
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .card-3d:hover {
+    transform: none;
+  }
+}
+html:not(.tb-motion) [data-aos],
+[data-aos]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.tb-motion [data-aos].aos-animate.tb-above:not(:focus-within) {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    pointer-events: auto !important;
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Keep hover lift independent of pointer tilt and AOS transforms. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tb-route :is(.tb-record, .tb-highlight, .tb-benefit, .tb-plan) {
+    transition:
+      translate 320ms var(--ease-smooth),
+      transform 350ms ease,
+      border-color var(--transition-normal),
+      box-shadow var(--transition-normal);
+  }
+
+  .tb-route
+    :is(.tb-record, .tb-highlight, .tb-benefit, .tb-plan):is(
+      :hover,
+      :focus-within
+    ) {
+    translate: 0 -5px;
+    border-color: var(--blue);
+    box-shadow: var(--shadow-lg), var(--shadow-primary);
+  }
+
+  .tb-route
+    :is(
+      .tb-highlight,
+      .tb-benefit,
+      .tb-tech article,
+      .tb-gallery,
+      .tb-editorial,
+      .tb-cover
+    )
+    > svg,
+  .tb-steps article > span {
+    transition:
+      transform 350ms var(--ease-smooth),
+      background-color var(--transition-normal);
+  }
+
+  :is(.tb-highlight, .tb-benefit, .tb-tech article, .tb-gallery):is(
+      :hover,
+      :focus-within
+    )
+    > svg {
+    transform: rotate(-7deg) scale(1.1);
+  }
+
+  .tb-steps article:hover > span {
+    transform: translateY(-4px) scale(1.08);
+    background-color: var(--brand-hover);
+  }
+
+  :is(.tb-record, .tb-highlight):is(:hover, :focus-within) .tb-cover > svg,
+  .tb-editorial:is(:hover, :focus-visible) > svg {
+    transform: translateX(4px);
+  }
+
+  :is(.tb-insights a, .tb-editorial, .tb-gallery, .tb-record):is(
+      :hover,
+      :focus-within
+    )
+    img {
+    transform: scale(1.055);
+  }
+
+  :is(.tb-insights a, .tb-editorial, .tb-record, .tb-plan, .tb-tech article) h3,
+  .tb-gallery strong {
+    transition: color var(--transition-normal);
+  }
+
+  :is(.tb-insights a, .tb-editorial, .tb-record, .tb-plan, .tb-tech article):is(
+      :hover,
+      :focus-within
+    )
+    h3,
+  .tb-gallery:is(:hover, :focus-visible) strong {
+    color: var(--color-primary);
+  }
+}

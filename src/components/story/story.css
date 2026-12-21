@@ -1,0 +1,6 @@
+.tb-story-chapter .tb-image {
+  box-shadow: var(--shadow-lg);
+}
+.tb-story-chapter .tb-flow {
+  max-width: 55ch;
+}

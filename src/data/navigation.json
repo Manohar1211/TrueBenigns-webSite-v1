@@ -1,0 +1,94 @@
+{
+  "topbar": {
+    "enabled": false
+  },
+  "links": [
+    {
+      "id": "home",
+      "label": "Home",
+      "path": "/",
+      "icon": "House"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "path": "/about",
+      "icon": "Building2"
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "path": "/services",
+      "icon": "Layers"
+    },
+    {
+      "id": "pricing",
+      "label": "Pricing",
+      "path": "/pricing",
+      "icon": "Wallet"
+    },
+    {
+      "id": "team",
+      "label": "Team",
+      "path": "/team",
+      "icon": "UsersRound"
+    },
+    {
+      "id": "events",
+      "label": "Events",
+      "path": "/events",
+      "icon": "CalendarDays"
+    },
+    {
+      "id": "faqs",
+      "label": "FAQs",
+      "path": "/faqs",
+      "icon": "CircleHelp"
+    },
+    {
+      "id": "our-story",
+      "label": "Our Story",
+      "path": "/our-story",
+      "icon": "BookOpen",
+      "children": [
+        {
+          "id": "our-story/journey",
+          "label": "Company Journey",
+          "path": "/our-story/journey",
+          "icon": "Milestone"
+        },
+        {
+          "id": "products",
+          "label": "Our Products",
+          "path": "/products",
+          "icon": "Layers"
+        },
+        {
+          "id": "blog",
+          "label": "Blog and Insights",
+          "path": "/blog",
+          "icon": "BookOpen"
+        },
+        {
+          "id": "careers",
+          "label": "Careers",
+          "path": "/careers",
+          "icon": "Briefcase"
+        },
+        {
+          "id": "contact",
+          "label": "Contact Us",
+          "path": "/contact",
+          "icon": "Mail"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "label": "Get Started",
+    "path": "/contact",
+    "icon": "ArrowUpRight"
+  },
+  "prompt": "Have something in mind?",
+  "explore": "Explore"
+}

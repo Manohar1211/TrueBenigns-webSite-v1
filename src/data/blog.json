@@ -1,0 +1,123 @@
+{
+  "title": "Insights That Drive Innovation.",
+  "description": "Draft field guides for technology and workforce decisions.",
+  "image": "security",
+  "seo": {
+    "title": "Insights That Drive Innovation. | TrueBegins",
+    "description": "Draft field guides for technology and workforce decisions.",
+    "canonicalPath": "/blog",
+    "ogImage": "/images/security.webp"
+  },
+  "items": [
+    {
+      "id": "managed-cloud-migration",
+      "slug": "managed-cloud-migration",
+      "title": "Managed IT Services for Secure and Seamless Cloud Migration.",
+      "category": "Solutions",
+      "image": "security",
+      "description": "Managed IT services help businesses achieve smooth and secure cloud migration through proactive technical support and reduced operational disruption. Modern IT solutions improve scalability, performance, and operational efficiency while supporting reliable business operations.",
+      "sections": [
+        {
+          "id": "0",
+          "title": "Trace dependencies",
+          "description": "Follow one customer request from sign-in through payment and notification. Record which services hold data, who owns each integration and what breaks when it stops responding."
+        },
+        {
+          "id": "1",
+          "title": "Test the return journey",
+          "description": "Move a low-risk workload first. Restore a backup in isolation and compare record counts. Agree on a rollback threshold, an owner and a deadline before switching traffic."
+        },
+        {
+          "id": "2",
+          "title": "Monitor the first week",
+          "description": "Compare error rates and response times with the original environment. Ask support to tag migration tickets so engineers can spot recurring issues even when dashboards look healthy."
+        }
+      ]
+    },
+    {
+      "id": "workforce-training",
+      "slug": "workforce-training",
+      "title": "Building a Stronger Workforce with IT Training.",
+      "category": "Training",
+      "image": "workshop",
+      "description": "Start a training plan with a task your team needs to perform without help. A new support engineer might need to trace a failed order across three systems.",
+      "sections": [
+        {
+          "id": "0",
+          "title": "Build a realistic exercise",
+          "description": "Use a sandbox with synthetic orders. Introduce a missing field and ask learners to trace the error from a customer report to a log entry."
+        },
+        {
+          "id": "1",
+          "title": "Make reasoning visible",
+          "description": "Pair a learner with a colleague who asks why each check matters. Switch roles and repeat with a different fault. Capture the useful checks in a short support guide."
+        },
+        {
+          "id": "2",
+          "title": "Check for transfer",
+          "description": "Return to the task two weeks later with a fresh example. Review where learners still need prompts and revise that part of the workshop."
+        }
+      ]
+    },
+    {
+      "id": "it-budget",
+      "slug": "it-budget",
+      "title": "Optimizing Your IT Budget: Tips and Strategies.",
+      "category": "Business Technology",
+      "image": "budget",
+      "description": "A smaller cloud bill can hide a growing support burden. Review costs against the work a service actually delivers.",
+      "sections": [
+        {
+          "id": "0",
+          "title": "Find a useful denominator",
+          "description": "Divide platform expenses by completed orders or active accounts. Compare similar periods so seasonal changes in volume do not distort the trend."
+        },
+        {
+          "id": "1",
+          "title": "Look for idle capacity",
+          "description": "Match license renewals to active users and check which test environments run overnight. Ask owners to confirm exceptions before scheduling shutdowns."
+        },
+        {
+          "id": "2",
+          "title": "Protect recovery work",
+          "description": "Record the cost of a restore drill alongside projected savings. If a cheaper storage tier extends recovery beyond the agreed window, keep critical backups on faster storage."
+        }
+      ]
+    },
+    {
+      "id": "enterprise-it-challenges",
+      "slug": "enterprise-it-challenges",
+      "title": "The Top 5 IT Challenges Faced by Modern Enterprises.",
+      "category": "Solutions",
+      "image": "enterprise",
+      "description": "Five questions to ask before expanding an enterprise platform, with one practical exercise for each.",
+      "sections": [
+        {
+          "id": "0",
+          "title": "1. Legacy dependencies",
+          "description": "Which integrations rely on an undocumented file? Trace one transaction with the people who handle exceptions and record every manual step."
+        },
+        {
+          "id": "1",
+          "title": "2. Access drift",
+          "description": "Who can still approve a payment after changing roles? Review a sample of recent transfers with the identity team."
+        },
+        {
+          "id": "2",
+          "title": "3. Data quality",
+          "description": "Which system owns a customer address? Compare two exports and decide where corrections should begin."
+        },
+        {
+          "id": "3",
+          "title": "4. Recovery readiness",
+          "description": "How long does a restore really take? Time an isolated recovery and include business validation."
+        },
+        {
+          "id": "4",
+          "title": "5. Skills gaps",
+          "description": "Who can operate the service when the lead is away? Have a second engineer follow the runbook and update missing instructions."
+        }
+      ]
+    }
+  ]
+}

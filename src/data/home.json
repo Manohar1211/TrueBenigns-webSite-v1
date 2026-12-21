@@ -1,0 +1,102 @@
+{
+  "title": "Empowering Businesses.",
+  "description": "TrueBegins Pvt. Ltd. delivers innovative software development, managed IT services, recruitment, staffing, and corporate training solutions designed to help businesses grow with confidence.",
+  "image": "hero",
+  "seo": {
+    "title": "Technology & Workforce Solutions | TrueBegins",
+    "description": "TrueBegins Pvt. Ltd. delivers innovative software development, managed IT services, recruitment, staffing, and corporate training solutions designed to help businesses grow with confidence.",
+    "canonicalPath": "/",
+    "ogImage": "/images/hero.webp"
+  },
+  "isDemo": true,
+  "slides": [
+    {
+      "title": "Empowering Businesses.",
+      "accent": "Transforming Possibilities.",
+      "description": "TrueBegins Pvt. Ltd. delivers innovative software development, managed IT services, recruitment, staffing, and corporate training solutions designed to help businesses grow with confidence.",
+      "image": "hero"
+    },
+    {
+      "title": "Building Technology.",
+      "accent": "Enabling Business Growth.",
+      "description": "From custom software development to cloud migration and application support, we deliver scalable digital solutions that improve operational efficiency and accelerate business transformation.",
+      "image": "architecture"
+    },
+    {
+      "title": "Connecting Talent",
+      "accent": "With Opportunity.",
+      "description": "Our recruitment, staffing, payroll management, and professional training services help organizations build capable teams and empower individuals to achieve their career goals.",
+      "image": "hiring"
+    }
+  ],
+  "actions": {
+    "services": "Explore Our Services",
+    "story": "Discover Our Story",
+    "about": "About Us",
+    "pricing": "View pricing",
+    "faqs": "All FAQs",
+    "contact": "Get Started",
+    "home": "Return home"
+  },
+  "cta": "Let’s Build Something Meaningful Together.",
+  "support": "Whether you need innovative technology solutions, skilled professionals, or workforce development services, TrueBegins is ready to understand your requirements.",
+  "partners": [
+    "Northfold",
+    "◩ Forma",
+    "Aster Works",
+    "◇ Meridian",
+    "Fieldwell"
+  ],
+  "quotes": [
+    {
+      "id": "d",
+      "title": "Sample Client 01",
+      "role": "Operations lead",
+      "description": "For the first time, our sales and delivery teams could see exactly where a handover got stuck.",
+      "image": {
+        "src": "/images/d.jpg",
+        "alt": "Illustrative portrait",
+        "fallback": "/images/fallback.svg"
+      }
+    },
+    {
+      "id": "e",
+      "title": "Sample Client 02",
+      "role": "People director",
+      "description": "We took a real conversation from the workshop into our next team meeting. Everyone had a chance to speak.",
+      "image": {
+        "src": "/images/e.jpg",
+        "alt": "Illustrative portrait",
+        "fallback": "/images/fallback.svg"
+      }
+    },
+    {
+      "id": "f",
+      "title": "Sample Client 03",
+      "role": "Founder",
+      "description": "A two-week pilot gave us enough evidence to retire three separate spreadsheets.",
+      "image": {
+        "src": "/images/f.jpg",
+        "alt": "Illustrative portrait",
+        "fallback": "/images/fallback.svg"
+      }
+    }
+  ],
+  "scroll": "Scroll down",
+  "partnersLabel": "Illustrative partners",
+  "quotesLabel": "Sample testimonials",
+  "accent": "Transforming Possibilities.",
+  "label": "Technology. Talent. Transformation.",
+  "features": [
+    {
+      "title": "Cloud Migration",
+      "description": "We help businesses migrate applications, servers, and data to secure cloud environments with minimal downtime. Our solutions improve scalability, flexibility, and operational efficiency. Experience faster performance, better reliability, and future-ready cloud infrastructure.",
+      "slug": "cloud-migration-system"
+    },
+    {
+      "title": "IT Operations — ITOPS",
+      "description": "TrueBegins Pvt. Ltd. provides reliable IT operations support, including frontend and backend issue resolution, performance optimization, bug fixing, troubleshooting, and system enhancement. We help businesses maintain smooth, secure, and efficient software operations through scalable, professional technology solutions.",
+      "slug": "application-support-maintenance"
+    }
+  ]
+}

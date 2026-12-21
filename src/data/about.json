@@ -1,0 +1,65 @@
+{
+  "title": "About Us",
+  "description": "TrueBegins Pvt. Ltd. delivers software development, application support, recruitment, training, and scalable digital solutions designed to meet the evolving needs of modern organizations.",
+  "image": "developers",
+  "seo": {
+    "title": "About Us | TrueBegins",
+    "description": "TrueBegins Pvt. Ltd. delivers software development, application support, recruitment, training, and scalable digital solutions designed to meet the evolving needs of modern organizations.",
+    "canonicalPath": "/about",
+    "ogImage": "/images/developers.webp"
+  },
+  "secondary": "reception",
+  "heading": "Technology, Talent and Innovation Under One Roof.",
+  "fullHeading": "Driving Innovation Through AI and Modern Technology, Delivering Tailored Solutions.",
+  "intro": "Our developers and designers build websites, mobile apps and the systems behind them. After launch, we troubleshoot issues, automate repetitive tasks and tune performance as demand grows.",
+  "eyebrow": "About TrueBegins Pvt. Ltd.",
+  "approach": "Why choose us",
+  "benefitsTitle": "Innovative. Reliable. Scalable. Professional. Trusted.",
+  "methodTitle": "Transform Your Business in 3 Simple Steps.",
+  "stats": [
+    "Business-Focused Solutions",
+    "End-to-End Project Delivery",
+    "Continuous Technical Support",
+    "Technology and Talent Expertise"
+  ],
+  "areas": ["Software Development", "Application Development", "Web Design"],
+  "why": [
+    {
+      "id": "0",
+      "title": "Success Records",
+      "description": "We deliver scalable web and mobile application solutions using expert full-stack development, seamless design, and robust backend engineering."
+    },
+    {
+      "id": "1",
+      "title": "Client-Focused Solutions",
+      "description": "Our enterprise-grade cloud, software, and network solutions are designed to support secure scalability and continuous digital transformation."
+    },
+    {
+      "id": "2",
+      "title": "Core Technology Stack",
+      "description": "Our core technology stack spans HTML5, CSS3, JavaScript, React.js, Angular, Bootstrap, Java, Python, PHP, Node.js, and Android frameworks."
+    },
+    {
+      "id": "3",
+      "title": "HR & Payroll",
+      "description": "TrueBegins Pvt. Ltd. delivers professional HR support, recruitment, staffing, and payroll management services designed to streamline workforce operations and enhance organizational efficiency."
+    }
+  ],
+  "process": [
+    {
+      "id": "0",
+      "title": "Deep Discovery & Planning",
+      "description": "Every great solution starts with understanding. We take the time to learn about your business, challenges, goals, and technical requirements."
+    },
+    {
+      "id": "1",
+      "title": "Development & Implementation",
+      "description": "Our technology and business teams design, develop, and implement solutions aligned with your requirements."
+    },
+    {
+      "id": "2",
+      "title": "Optimization & Support",
+      "description": "We continuously monitor, maintain, and improve solutions to support reliable performance and changing business needs."
+    }
+  ]
+}

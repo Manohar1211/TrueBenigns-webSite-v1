@@ -1,0 +1,60 @@
+{
+  "title": "Creative Minds Behind Our Team.",
+  "description": "Our teams bring together technology, recruitment, operations, and professional development expertise to deliver solutions tailored to business requirements.",
+  "image": "celebration",
+  "seo": {
+    "title": "Creative Minds Behind Our Team. | TrueBegins",
+    "description": "Our teams bring together technology, recruitment, operations, and professional development expertise to deliver solutions tailored to business requirements.",
+    "canonicalPath": "/team",
+    "ogImage": "/images/celebration.webp"
+  },
+  "items": [
+    {
+      "id": "Technology",
+      "title": "Technology & Development Team",
+      "slug": "technology",
+      "image": "developers",
+      "category": "Technology",
+      "description": "Build applications and maintain cloud infrastructure.",
+      "expertise": "Web and mobile interfaces, API integration and release testing."
+    },
+    {
+      "id": "Operations",
+      "title": "Operations Team",
+      "slug": "operations",
+      "image": "operations",
+      "category": "Operations",
+      "description": "Coordinate releases, incident response and ongoing support.",
+      "expertise": "Incident triage, monitoring and service handovers."
+    },
+    {
+      "id": "Human Resources",
+      "title": "Front Office",
+      "slug": "human-resources",
+      "image": "reception",
+      "category": "Human Resources",
+      "description": "Welcome candidates and coordinate onboarding with hiring teams.",
+      "expertise": "Interview scheduling, candidate communication and employee records."
+    },
+    {
+      "id": "Training and Development",
+      "title": "Our People & Culture",
+      "slug": "training-and-development",
+      "image": "celebration",
+      "category": "Training and Development",
+      "description": "Bring colleagues together through workshops and shared learning.",
+      "expertise": "Peer mentoring, technical demonstrations and team workshops."
+    },
+    {
+      "id": "Leadership",
+      "title": "Business Leadership",
+      "slug": "leadership",
+      "image": "architecture",
+      "category": "Leadership",
+      "description": "Connect delivery plans to business goals and staffing decisions.",
+      "expertise": "Delivery planning, resource allocation and project reviews."
+    }
+  ],
+  "action": "View department",
+  "related": "More departments"
+}

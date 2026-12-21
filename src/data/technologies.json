@@ -1,0 +1,32 @@
+[
+  {
+    "id": 0,
+    "title": "Frontend",
+    "icon": "Monitor",
+    "description": "HTML5 · CSS3 · JavaScript · React.js · Angular · Bootstrap"
+  },
+  {
+    "id": 1,
+    "title": "Backend",
+    "icon": "CodeXml",
+    "description": "Node.js · Java · Python · PHP"
+  },
+  {
+    "id": 2,
+    "title": "Database",
+    "icon": "Layers",
+    "description": "MySQL · Microsoft SQL Server · MongoDB"
+  },
+  {
+    "id": 3,
+    "title": "Mobile",
+    "icon": "Phone",
+    "description": "Android Development · Mobile Application Frameworks"
+  },
+  {
+    "id": 4,
+    "title": "Development tools and integration",
+    "icon": "Settings",
+    "description": "Git · GitHub · REST APIs · Cloud Integration · Automated Testing · System Monitoring"
+  }
+]

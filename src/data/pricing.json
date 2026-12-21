@@ -1,0 +1,78 @@
+{
+  "title": "Pricing",
+  "description": "Choose a level of support for your next project. All prices are illustrative.",
+  "image": {
+    "src": "/images/plan.jpg",
+    "alt": "Planning documents on a desk",
+    "fallback": "/images/fallback.svg"
+  },
+  "seo": {
+    "title": "Pricing | TrueBegins",
+    "description": "Choose a level of support for your next project. All prices are illustrative.",
+    "canonicalPath": "/pricing",
+    "ogImage": "/images/plan.jpg"
+  },
+  "isDemo": true,
+  "currency": "USD",
+  "features": [
+    "Support",
+    "Storage",
+    "Additional services",
+    "Protection",
+    "Continuity",
+    "Service access"
+  ],
+  "plans": [
+    {
+      "id": "essential",
+      "title": "Basic Plan",
+      "description": "Essential IT Support.",
+      "monthly": 99,
+      "features": [
+        "Essential IT Support",
+        "Cloud Storage — 50 GB",
+        "Monthly System Check",
+        "Basic Security Updates",
+        "Software Patches and Fixes",
+        "One Scheduled Maintenance Session"
+      ],
+      "recommended": false
+    },
+    {
+      "id": "professional",
+      "title": "Standard Plan",
+      "description": "Complete IT Management Solutions.",
+      "monthly": 249,
+      "features": [
+        "Advanced IT Management",
+        "Cloud Storage — 200 GB",
+        "Custom Software Solutions",
+        "Threat Detection Services",
+        "Data Backup and Recovery",
+        "Monthly IT Consultation"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "enterprise",
+      "title": "Premium Plan",
+      "description": "Advanced Enterprise IT Solutions.",
+      "monthly": 499,
+      "features": [
+        "Comprehensive IT Solutions",
+        "Unlimited Cloud Storage",
+        "Priority One-Hour Support",
+        "Cybersecurity Protection",
+        "Dedicated Account Manager",
+        "24/7 Emergency Service"
+      ],
+      "recommended": false
+    }
+  ],
+  "action": "Choose Package",
+  "custom": "Need a custom enterprise plan?",
+  "customText": "Discuss a tailored mix of workshops, implementation and ongoing support.",
+  "comparison": "Pricing Plans to Find the Right IT Support.",
+  "recommended": "Recommended",
+  "discount": 15
+}

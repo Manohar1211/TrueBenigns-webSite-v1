@@ -1,0 +1,28 @@
+{
+  "title": "Our Products",
+  "description": "Explore proposed tools for connected workforce operations.",
+  "image": "dashboard",
+  "seo": {
+    "title": "Our Products | TrueBegins",
+    "description": "Explore proposed tools for connected workforce operations.",
+    "canonicalPath": "/products",
+    "ogImage": "/images/payroll.webp"
+  },
+  "detail": {
+    "title": "PPLSYNC",
+    "description": "PPLSYNC is presented as a workforce and human resource management product concept designed to bring recruitment, employee management, and HR operations into a coordinated digital experience.",
+    "image": "dashboard"
+  },
+  "modules": [
+    "Recruitment Management",
+    "Candidate Management",
+    "Employee Management",
+    "HR Operations",
+    "Onboarding",
+    "Payroll Coordination",
+    "Workforce Management",
+    "Reports and Analytics"
+  ],
+  "benefits": "Carry candidate information into onboarding, coordinate payroll tasks with HR and give managers a shared view of outstanding work.",
+  "link": "/products/pplsync"
+}

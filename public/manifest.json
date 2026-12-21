@@ -1,0 +1,7 @@
+{
+  "name": "TrueBegins",
+  "short_name": "TrueBegins",
+  "start_url": "/",
+  "display": "browser",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

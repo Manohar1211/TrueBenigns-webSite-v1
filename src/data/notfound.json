@@ -1,0 +1,16 @@
+{
+  "title": "404 · Page not found",
+  "description": "The address may have changed. Explore the service directory or return to the homepage.",
+  "image": {
+    "src": "/images/city.jpg",
+    "alt": "City avenue at twilight",
+    "fallback": "/images/fallback.svg"
+  },
+  "seo": {
+    "title": "404 · Page not found | TrueBegins",
+    "description": "The address may have changed. Explore the service directory or return to the homepage.",
+    "canonicalPath": "/404",
+    "ogImage": "/images/city.jpg"
+  },
+  "isDemo": true
+}
