@@ -1,13 +1,13 @@
+import useDynamicData from "../../hooks/useDynamicData";
 import { Globe, Mail, Phone } from "lucide-react";
-
-import company from "../../data/company.json";
-import navigation from "../../data/navigation.json";
 
 import getIcon from "../../utils/iconMapper";
 
 import "./topbar.css";
 
 export default function Topbar() {
+  const { company, navigation } = useDynamicData();
+
   const { topbar } = navigation;
   const { contact, socialLinks } = company;
 
@@ -50,7 +50,7 @@ export default function Topbar() {
                 return (
                   <a
                     key={social.id}
-                    href={social.url}
+                    href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}

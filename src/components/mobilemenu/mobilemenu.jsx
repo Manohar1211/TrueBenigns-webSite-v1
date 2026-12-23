@@ -1,3 +1,5 @@
+import { BrandImage } from "../shared/shared";
+import useDynamicData from "../../hooks/useDynamicData";
 import { useEffect, useRef, useState } from "react";
 
 import { Link, NavLink } from "react-router-dom";
@@ -20,9 +22,6 @@ import {
 import getIcon from "../../utils/iconMapper";
 import ThemeToggle from "../themetoggle/themetoggle";
 
-import company from "../../data/company.json";
-import navigation from "../../data/navigation.json";
-
 import "./mobilemenu.css";
 
 const navigationIcons = {
@@ -37,6 +36,8 @@ const navigationIcons = {
 };
 
 export default function MobileMenu({ isOpen, onClose }) {
+  const { company, navigation } = useDynamicData();
+
   const dialogRef = useRef(null);
 
   const [expandedMenu, setExpandedMenu] = useState(null);
@@ -126,7 +127,7 @@ export default function MobileMenu({ isOpen, onClose }) {
             onClick={handleClose}
             aria-label={company.name}
           >
-            <img src={company.mark} alt="" className="tb-mobile-logo" />
+            <BrandImage src={company.mark} alt="" className="tb-mobile-logo" />
 
             <div className="tb-mobile-brand-text">
               <span className="tb-mobile-brand-name">{company.name}</span>
@@ -164,7 +165,9 @@ export default function MobileMenu({ isOpen, onClose }) {
             {navigation.links.map((item, index) => {
               const hasChildren = item.children?.length > 0;
               const expanded = expandedMenu === item.id;
-              const Icon = navigationIcons[item.id] || getIcon(item.icon);
+              const Icon = Object.hasOwn(navigationIcons, item.id)
+                ? navigationIcons[item.id]
+                : getIcon(item.icon);
 
               return (
                 <div
@@ -254,15 +257,17 @@ export default function MobileMenu({ isOpen, onClose }) {
         <footer className="tb-mobile-footer">
           <div className="tb-mobile-footer-label">{navigation.prompt}</div>
 
-          <Link
-            to={navigation.cta.path}
-            className="tb-mobile-cta"
-            onClick={handleClose}
-          >
-            <span>{navigation.cta.label}</span>
+          {navigation.cta && (
+            <Link
+              to={navigation.cta.path}
+              className="tb-mobile-cta"
+              onClick={handleClose}
+            >
+              <span>{navigation.cta.label}</span>
 
-            <ArrowUpRight size={18} strokeWidth={1.8} />
-          </Link>
+              <ArrowUpRight size={18} strokeWidth={1.8} />
+            </Link>
+          )}
 
           <div className="tb-mobile-footer-bottom">
             <span>{company.name}</span>

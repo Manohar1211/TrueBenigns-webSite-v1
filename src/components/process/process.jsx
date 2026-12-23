@@ -1,3 +1,4 @@
+import useDynamicData from "../../hooks/useDynamicData";
 import {
   Award,
   Handshake,
@@ -5,13 +6,12 @@ import {
   UsersRound,
   CheckCircle,
 } from "lucide-react";
+import getIcon from "../../utils/iconMapper";
 import references from "../../data/references.json";
 import images from "../../data/images";
 import { useRef, useEffect } from "react";
 import { Tilt } from "../collection/collection";
-import about from "../../data/about.json";
 import { Section, SmartImage, Action } from "../shared/shared";
-import home from "../../data/home.json";
 import "./process.css";
 function Counter({ value }) {
   const ref = useRef(null);
@@ -43,6 +43,9 @@ function Counter({ value }) {
   return <strong ref={ref}>{value}</strong>;
 }
 export function Intro({ full = false }) {
+  const { about, home } = useDynamicData();
+  if (about.hidden) return null;
+
   return (
     <Section id="introduction">
       <div className="grid-2 tb-split">
@@ -56,8 +59,8 @@ export function Intro({ full = false }) {
           <p>{about.description}</p>
           <p>{about.intro}</p>
           <ul className="tb-list">
-            {about.areas.map((x) => (
-              <li key={x}>{x}</li>
+            {about.areas.map((x, i) => (
+              <li key={x + i}>{x}</li>
             ))}
           </ul>
           <Action to={full ? "/services" : "/about"}>
@@ -69,6 +72,8 @@ export function Intro({ full = false }) {
   );
 }
 export function Why() {
+  const { about } = useDynamicData();
+
   return (
     <Section title={about.benefitsTitle} label={about.approach}>
       <p>
@@ -77,7 +82,9 @@ export function Why() {
       </p>
       <div className="grid-4">
         {about.why.map((x, i) => {
-          const Icon = [Award, Handshake, CodeXml, UsersRound][i];
+          const Icon = x.icon
+            ? getIcon(x.icon)
+            : [Award, Handshake, CodeXml, UsersRound][i % 4];
           return (
             <div key={x.id} data-aos="fade-up" data-aos-delay={i * 100}>
               <Tilt enabled={i % 2 === 0} className="tb-box tb-flow tb-benefit">
@@ -93,20 +100,22 @@ export function Why() {
   );
 }
 export function Stats() {
+  const { about } = useDynamicData();
+
   return (
     <div className="container grid-4">
       {about.stats.map((name, i) => {
-        const stat = references.statistics[i];
+        const stat = typeof name === "string" ? references.statistics[i] : name;
         return (
-          <div key={name} className="tb-box" data-aos="fade-up">
-            {stat?.verified ? (
+          <div key={name.id ?? name} className="tb-box" data-aos="fade-up">
+            {stat?.verified && Number.isFinite(stat.value) ? (
               <>
-                <Counter value={stat.value} />+ {stat.label}
+                <Counter value={stat.value} />+ {stat.label ?? stat.title}
               </>
             ) : (
               <>
                 <CheckCircle className="text-primary" />
-                <h3>{name}</h3>
+                <h3>{name.title ?? name}</h3>
               </>
             )}
           </div>
@@ -116,6 +125,8 @@ export function Stats() {
   );
 }
 export function Process() {
+  const { about } = useDynamicData();
+
   return (
     <div
       className="tb-process"

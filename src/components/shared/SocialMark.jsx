@@ -22,7 +22,7 @@ export default function SocialMark({ label }) {
     ),
     Facebook: <path strokeWidth="4" d="M18 4h-3q-4 0-4 4v14M6 12h11" />,
   };
-  return art[label] ? (
+  return Object.hasOwn(art, label) ? (
     <svg
       viewBox="0 0 24 24"
       width="18"

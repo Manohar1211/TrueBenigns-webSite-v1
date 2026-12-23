@@ -1,3 +1,4 @@
+import useDynamicData from "../../hooks/useDynamicData";
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -9,28 +10,19 @@ import {
 } from "lucide-react";
 import { Section, SmartImage, Action } from "../shared/shared";
 import { Tilt } from "./collection";
-import data from "../../data/services.json";
-import home from "../../data/home.json";
-import technologies from "../../data/technologies.json";
 import getIcon from "../../utils/iconMapper";
 import "./Explorer.css";
-const path = (x) => "/services/" + x.slug;
-const groups = data.categories
-  .map((c) =>
-    data.items
-      .filter((x) => x.category === c)
-      .sort((a, b) => Number(!!b.primary) - Number(!!a.primary)),
-  )
-  .filter((g) => g.length);
-const icons = groups.map(([item]) => getIcon(item.icon));
+const path = (x) => x.href ?? "/services/" + x.slug;
 export function Featured() {
+  const { home } = useDynamicData();
+
   return (
     <>
       <div className="container grid-2 tb-feature">
         {home.features.map((x, i) => {
-          const Icon = i ? MonitorCog : CloudUpload;
+          const Icon = x.icon ? getIcon(x.icon) : i ? MonitorCog : CloudUpload;
           return (
-            <div key={x.title}>
+            <div key={x.id ?? x.title}>
               <Tilt enabled className="tb-highlight">
                 <Icon size={60} />
                 <div>
@@ -48,15 +40,23 @@ export function Featured() {
         })}
       </div>
       <Section
-        title="Built for Businesses. Designed for Growth."
+        title={
+          home.partnersTitle ?? "Built for Businesses. Designed for Growth."
+        }
         label={home.partnersLabel}
       >
         <div className="tb-belt">
           {[0, 1].map((i) => (
             <div key={i} aria-hidden={!!i}>
               {home.partners.map((x) => (
-                <strong key={x} className="tb-mark">
-                  {x}
+                <strong key={x.id ?? x} className="tb-mark">
+                  {x.image ? (
+                    <span style={{ display: "inline-block", width: 120 }}>
+                      <SmartImage image={x.image} ratio="3/1" />
+                    </span>
+                  ) : (
+                    (x.title ?? x)
+                  )}
                 </strong>
               ))}
             </div>
@@ -67,9 +67,20 @@ export function Featured() {
   );
 }
 export function Explorer() {
-  const [index, set] = useState(0),
+  const { services: data, home } = useDynamicData();
+
+  const groups = data.categories
+    .map((c) =>
+      data.items
+        .filter((x) => x.category === c)
+        .sort((a, b) => Number(!!b.primary) - Number(!!a.primary)),
+    )
+    .filter((g) => g.length);
+  const icons = groups.map(([item]) => getIcon(item.icon));
+  const [position, set] = useState(0),
     ref = useRef();
   if (!groups.length) return null;
+  const index = position < groups.length ? position : 0;
   const group = groups[index],
     x = group[0],
     Icon = icons[index];
@@ -83,7 +94,10 @@ export function Explorer() {
   return (
     <Section
       label="Explore services"
-      title="Reliable IT Solutions for a Better and Smarter Business."
+      title={
+        home.explorerTitle ??
+        "Reliable IT Solutions for a Better and Smarter Business."
+      }
     >
       <div className="tb-tabs">
         <button
@@ -159,47 +173,58 @@ export function Explorer() {
   );
 }
 export function Showcase() {
+  const { home } = useDynamicData();
+
   return (
-    <Section title="Discover How We Empower Businesses.">
-      {data.items
-        .filter((x) => x.showcase)
-        .map((x, i) => {
-          return (
-            <Link
-              data-aos="fade-up"
-              key={x.id}
-              className="tb-editorial"
-              to={path(x)}
-            >
-              <strong>0{i + 1}</strong>
-              <SmartImage image={x.image} />
-              <div>
-                <h3>{x.title}</h3>
-                <p>{x.description}</p>
-              </div>
-              <ArrowUpRight />
-            </Link>
-          );
-        })}
+    <Section
+      title={home.showcaseTitle ?? "Discover How We Empower Businesses."}
+    >
+      {home.detailed.map((x, i) => {
+        return (
+          <Link
+            data-aos="fade-up"
+            key={x.id}
+            className="tb-editorial"
+            to={path(x)}
+          >
+            <strong>0{i + 1}</strong>
+            <SmartImage image={x.image} />
+            <div>
+              <h3>{x.title}</h3>
+              <p>{x.description}</p>
+            </div>
+            <ArrowUpRight />
+          </Link>
+        );
+      })}
     </Section>
   );
 }
 export function Technologies() {
+  const { technologies, home } = useDynamicData();
+
   return (
     <Section
       label="Our technologies"
-      title="Effortless IT Integration for Modern Business Solutions."
+      title={
+        home.technologyTitle ??
+        "Effortless IT Integration for Modern Business Solutions."
+      }
     >
       <p>
-        Comprehensive IT management, monitoring, maintenance and technical
-        support keep business operations running smoothly.
+        {home.technologyDescription ??
+          "Comprehensive IT management, monitoring, maintenance and technical support keep business operations running smoothly."}
       </p>
       <div className="grid-3 tb-tech">
         {technologies.map((x) => {
           const Icon = getIcon(x.icon);
           return (
             <article key={x.id} className="tb-box tb-flow" data-aos="fade-up">
-              <Icon className="text-primary" />
+              {x.image ? (
+                <SmartImage image={x.image} />
+              ) : (
+                <Icon className="text-primary" />
+              )}
               <h3>{x.title}</h3>
               <p>{x.description}</p>
             </article>

@@ -1,7 +1,7 @@
+import useDynamicData from "../../hooks/useDynamicData";
 import { useState, useId } from "react";
 import { Plus, Minus } from "lucide-react";
 import { Section } from "../shared/shared";
-import data from "../../data/faqs.json";
 import "./faq.css";
 export function Accordion({ items = [], controls = false }) {
   const [open, set] = useState([]),
@@ -44,6 +44,8 @@ export function Accordion({ items = [], controls = false }) {
   );
 }
 export default function FAQ({ category, children }) {
+  const { faqs: data } = useDynamicData();
+
   return (
     <Section
       label="Read answers"

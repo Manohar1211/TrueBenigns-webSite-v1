@@ -1,24 +1,48 @@
+import useDynamicData from "../../hooks/useDynamicData";
 import { useState } from "react";
-import data from "../../data/pricing.json";
-import home from "../../data/home.json";
 import { Action, Section } from "../shared/shared";
 import { Enquire } from "../forms/forms";
 import "./plans.css";
+function price(plan, period, data) {
+  const amount =
+    period === "monthly"
+      ? plan.monthly
+      : (plan.yearly ??
+        plan.monthly * 12 * (1 - (plan.discount ?? data.discount) / 100));
+  if (!Number.isFinite(amount)) return "—";
+  return amount.toLocaleString("en-US", {
+    style: "currency",
+    currency: data.currency,
+    minimumFractionDigits: period === "monthly" ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+}
 export default function Plans({ preview = false }) {
+  const { pricing: data, home } = useDynamicData();
+
   const [period, set] = useState("monthly");
   return (
-    <Section title={data.comparison} label="Sample pricing">
-      <p>
-        Flexible technology support packages for different business needs. All
-        commitments are illustrative.
-      </p>
+    <Section
+      title={data.comparison}
+      label={data.managed ? data.title : "Sample pricing"}
+    >
+      {data.managed ? (
+        <p>{data.description}</p>
+      ) : (
+        <p>
+          Flexible technology support packages for different business needs. All
+          commitments are illustrative.
+        </p>
+      )}
       {
         <div className="tb-tools tb-row">
           {["monthly", "yearly"].map((x) => (
             <button key={x} aria-pressed={x === period} onClick={() => set(x)}>
               {x === "monthly"
                 ? "Monthly"
-                : "Yearly · Save " + data.discount + "%"}
+                : data.discount
+                  ? "Yearly · Save " + data.discount + "%"
+                  : "Yearly"}
             </button>
           ))}
         </div>
@@ -37,25 +61,22 @@ export default function Plans({ preview = false }) {
               )}
               <p>{x.description}</p>
               <p aria-live="polite">
-                <strong>
-                  {(period === "monthly"
-                    ? x.monthly
-                    : x.monthly * 12 * (1 - data.discount / 100)
-                  ).toLocaleString("en-US", {
-                    style: "currency",
-                    currency: data.currency,
-                    minimumFractionDigits: period === "monthly" ? 0 : 2,
-                    maximumFractionDigits: 2,
-                  })}
-                </strong>{" "}
-                / {period === "monthly" ? "month" : "year"}
+                <strong>{price(x, period, data)}</strong> /{" "}
+                {period === "monthly" ? "month" : "year"}
               </p>
               <ul className="tb-list">
-                {x.features.map((f) => (
-                  <li key={f}>{f}</li>
+                {x.features.map((f, i) => (
+                  <li key={f + i}>{f}</li>
                 ))}
               </ul>
-              <Enquire title={x.title + " · " + period} label={data.action} />
+              {x.buttonUrl ? (
+                <Action to={x.buttonUrl}>{x.buttonText ?? data.action}</Action>
+              ) : (
+                <Enquire
+                  title={x.title + " · " + period}
+                  label={x.buttonText ?? data.action}
+                />
+              )}
             </article>
           </div>
         ))}
@@ -81,7 +102,7 @@ export default function Plans({ preview = false }) {
               </thead>
               <tbody>
                 {data.features.map((f, i) => (
-                  <tr key={f}>
+                  <tr key={f + i}>
                     <th scope="row">{f}</th>
                     {data.plans.map((x) => (
                       <td key={x.id}>{x.features[i]}</td>

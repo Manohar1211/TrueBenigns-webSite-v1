@@ -1,3 +1,5 @@
+import { BrandImage } from "../shared/shared";
+import useDynamicData from "../../hooks/useDynamicData";
 import Search from "./Search";
 import { useState, useEffect, useRef, useCallback } from "react";
 
@@ -11,12 +13,11 @@ import MobileMenu from "../mobilemenu/mobilemenu";
 import useTheme from "../../hooks/useTheme";
 import getIcon from "../../utils/iconMapper";
 
-import company from "../../data/company.json";
-import navigation from "../../data/navigation.json";
-
 import "./navbar.css";
 
 export default function Navbar() {
+  const { company, navigation } = useDynamicData();
+
   const { theme } = useTheme();
   const location = useLocation();
 
@@ -107,14 +108,14 @@ export default function Navbar() {
             aria-label={`${company.name} homepage`}
           >
             {logo ? (
-              <img
+              <BrandImage
                 src={logo}
                 alt={company.logo.alt}
                 className="tb-navbar-logo-image"
               />
             ) : (
               <span className="tb-navbar-brand-name">
-                <img width="42" height="40" src={company.mark} alt="" />
+                <BrandImage width="42" height="40" src={company.mark} alt="" />
                 {company.name}
               </span>
             )}
@@ -232,10 +233,12 @@ export default function Navbar() {
           <div className="tb-navbar-actions">
             <Search />
             <ThemeToggle />
-            <Link className="btn tb-start" to={navigation.cta.path}>
-              {navigation.cta.label}
-              <ArrowUpRight />
-            </Link>
+            {navigation.cta && (
+              <Link className="btn tb-start" to={navigation.cta.path}>
+                {navigation.cta.label}
+                <ArrowUpRight />
+              </Link>
+            )}
 
             <button
               type="button"

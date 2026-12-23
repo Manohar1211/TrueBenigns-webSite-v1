@@ -6,8 +6,9 @@ import getIcon from "../../utils/iconMapper";
 import "./collection.css";
 export function Finder({ data, children }) {
   const [query, search] = useState(""),
-    [filter, select] = useState("All");
+    [selected, select] = useState("All");
   const items = data.items || [];
+  const filter = items.some((x) => x.category === selected) ? selected : "All";
   const results = items.filter(
     (x) =>
       (filter === "All" || x.category === filter) &&
@@ -27,7 +28,12 @@ export function Finder({ data, children }) {
           onChange={(e) => search(e.target.value)}
         />
         <div className="tb-row">
-          {["All", ...new Set(items.map((x) => x.category))].map((c) => (
+          {[
+            "All",
+            ...new Set(
+              items.map((x) => x.category).filter((x) => x && x !== "All"),
+            ),
+          ].map((c) => (
             <button
               key={c}
               aria-pressed={filter === c}
@@ -131,7 +137,7 @@ export function Cards({ data, items = data.items || [] }) {
                 {x.socialLinks && <Social links={x.socialLinks} />}
                 <Link
                   className="tb-link tb-cover"
-                  to={data.seo.canonicalPath + "/" + x.slug}
+                  to={x.href ?? data.seo.canonicalPath + "/" + x.slug}
                   aria-label={data.action + " · " + x.title}
                 >
                   {data.action} <ArrowRight size={17} />

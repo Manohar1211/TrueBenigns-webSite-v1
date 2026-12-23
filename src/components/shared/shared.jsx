@@ -1,14 +1,25 @@
+import SEO from "../../seo/SEO";
+import "./shared.css";
+import useDynamicData from "../../hooks/useDynamicData";
 import SocialMark from "./SocialMark";
 import images from "../../data/images";
 import { Enquire } from "../forms/forms";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import settings from "../../data/settings.json";
-import company from "../../data/company.json";
-import home from "../../data/home.json";
-import SEO from "../../seo/SEO";
-import "./shared.css";
+import useImageFallback from "../../hooks/useImageFallback";
+import useTheme from "../../hooks/useTheme";
+import defaults from "../../data/company.json";
+export function BrandImage({ src, ...props }) {
+  const { company } = useDynamicData();
+  const { theme } = useTheme();
+  const image = useImageFallback(
+    src === company.mark && theme === "dark" ? company.logo.dark || src : src,
+    defaults.mark,
+  );
+  return <img {...props} {...image} />;
+}
+
 export function SmartImage({
   image: source,
   loading = "lazy",
@@ -19,8 +30,13 @@ export function SmartImage({
   decoding = "async",
   ...props
 }) {
-  const image = images[source] || source;
-  const [ready, setReady] = useState(false);
+  const image =
+    typeof source === "string" && Object.hasOwn(images, source)
+      ? images[source]
+      : source;
+  const { src, onError } = useImageFallback(image);
+  const [loaded, setLoaded] = useState();
+  const ready = !src || loaded === src;
   return (
     <span
       className={"tb-image " + (!ready && skeleton ? "loading" : "")}
@@ -28,23 +44,14 @@ export function SmartImage({
     >
       <img
         {...props}
-        src={image?.src || settings.fallback}
+        src={src}
         alt={image?.alt || ""}
         loading={loading}
         decoding={decoding}
         width={width}
         height={height}
-        onLoad={() => setReady(true)}
-        onError={(e) => {
-          const el = e.currentTarget;
-          const fallback = image?.fallback || settings.fallback;
-          if (el.getAttribute("src") === settings.fallback) setReady(true);
-          else
-            el.src =
-              el.getAttribute("src") === fallback
-                ? settings.fallback
-                : fallback;
-        }}
+        onLoad={() => setLoaded(src)}
+        onError={onError}
       />
     </span>
   );
@@ -75,11 +82,13 @@ export function Action({ to, children, secondary = false }) {
     </Link>
   );
 }
-export function Social({ links = company.socialLinks }) {
+export function Social({ links }) {
+  const { company } = useDynamicData();
+
   return (
     <div className="tb-row">
-      {links?.map((l) => (
-        <a key={l.href} className="tb-link" href={l.href}>
+      {(links ?? company.socialLinks).map((l) => (
+        <a key={l.id ?? l.href} className="tb-link" href={l.href}>
           <SocialMark label={l.label} /> {l.label}
           <ArrowUpRight size={14} />
         </a>
@@ -88,6 +97,8 @@ export function Social({ links = company.socialLinks }) {
   );
 }
 export function PageHero({ data, parent }) {
+  const { company } = useDynamicData();
+
   const { pathname } = useLocation();
   return (
     <>
@@ -139,6 +150,9 @@ export function PageHero({ data, parent }) {
   );
 }
 export function CTA() {
+  const { home } = useDynamicData();
+  if (home.hideCta) return null;
+
   return (
     <section
       className="tb-cta"
@@ -148,12 +162,21 @@ export function CTA() {
       }}
     >
       <div className="container section tb-flow" data-aos="fade-up">
-        <h2>{home.cta}</h2>
-        <p>{home.support}</p>
+        <h2>{home.call?.title ?? home.cta}</h2>
+        <p>{home.call?.description ?? home.support}</p>
         <div className="tb-actions">
-          <Enquire title="Consultation" label="Schedule a Consultation" />
-          <Action secondary to="/contact">
-            Contact Our Team
+          {home.call?.buttonUrl ? (
+            <Action to={home.call.buttonUrl}>
+              {home.call.buttonText ?? "Schedule a Consultation"}
+            </Action>
+          ) : (
+            <Enquire
+              title="Consultation"
+              label={home.call?.buttonText ?? "Schedule a Consultation"}
+            />
+          )}
+          <Action secondary to={home.call?.secondaryButtonUrl ?? "/contact"}>
+            {home.call?.secondaryButtonText ?? "Contact Our Team"}
           </Action>
         </div>
       </div>

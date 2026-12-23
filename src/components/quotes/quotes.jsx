@@ -1,11 +1,16 @@
+import useDynamicData from "../../hooks/useDynamicData";
 import { useState, useRef } from "react";
 import { Quote, ArrowLeft, ArrowRight } from "lucide-react";
 import { Section, SmartImage } from "../shared/shared";
-import { quotes, quotesLabel } from "../../data/home.json";
 import "./quotes.css";
 export default function Quotes() {
-  const [index, set] = useState(0),
+  const {
+    home: { quotes, quotesLabel },
+  } = useDynamicData();
+
+  const [position, set] = useState(0),
     touch = useRef(0);
+  const index = position < quotes.length ? position : 0;
   const move = (n) => set((index + n + quotes.length) % quotes.length);
   const x = quotes[index];
   if (!x) return null;

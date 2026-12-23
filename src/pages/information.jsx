@@ -1,4 +1,4 @@
-import company from "../data/company.json";
+import useDynamicData from "../hooks/useDynamicData";
 import Gallery from "../components/collection/Gallery";
 import { Product } from "../components/editorial/editorial";
 import { Technologies } from "../components/collection/Explorer";
@@ -11,15 +11,12 @@ import { Chapter } from "../components/story/story";
 import { Form } from "../components/forms/forms";
 import { ContactInfo } from "../components/footer/footer";
 import { MapPin } from "lucide-react";
-import about from "../data/about.json";
-import team from "../data/team.json";
-import pricing from "../data/pricing.json";
-import faqs from "../data/faqs.json";
 import contact from "../data/contact.json";
 import privacy from "../data/privacy.json";
 import terms from "../data/terms.json";
-import story from "../data/ourstory.json";
 export default function Information({ kind }) {
+  const { company, about, team, pricing, faqs, story } = useDynamicData();
+
   const data = { about, pricing, faqs, contact, privacy, terms }[kind];
   return (
     <>
@@ -28,7 +25,7 @@ export default function Information({ kind }) {
         <>
           <Intro full />
           <Section title="Mission, vision and values">
-            <Facts items={story.chapters[1].sections} />
+            <Facts items={about.mission ?? story.chapters[1]?.sections} />
           </Section>
           <Chapter index={3} />
           <Stats />

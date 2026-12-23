@@ -1,30 +1,39 @@
+import useDynamicData from "../../hooks/useDynamicData";
 import { useRef, useState } from "react";
 import { Search as Magnifier, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import nav from "../../data/navigation.json";
-import events from "../../data/events.json";
-import blog from "../../data/blog.json";
-import services from "../../data/services.json";
-import footer from "../../data/footer.json";
-import story from "../../data/ourstory.json";
-import product from "../../data/products.json";
-const links = [
-  ...nav.links.flatMap((x) => [x, ...(x.children || [])]),
-  ...footer.legal,
-  ...story.chapters.slice(1).map((x) => ({ label: x.title, path: x.path })),
-  { label: product.detail.title, path: product.link },
-  ...[services, events, blog].flatMap((d) =>
-    d.items.map((x) => ({
-      path: d.seo.canonicalPath + "/" + x.slug,
-      label: x.title,
-      text: x.description + " " + x.category,
-    })),
-  ),
-];
 export default function Search() {
+  const {
+    navigation: nav,
+    events,
+    blog,
+    services,
+    footer,
+    story,
+    product,
+    team,
+  } = useDynamicData();
+
+  const links = [
+    ...nav.links.flatMap((x) => [x, ...(x.children || [])]),
+    ...(footer.links ?? []),
+    ...footer.legal,
+    ...story.chapters
+      .filter(Boolean)
+      .map((x) => ({ label: x.title, path: x.path })),
+    { label: product.detail.title, path: product.link },
+    ...[services, events, blog, team].flatMap((d) =>
+      d.items.map((x) => ({
+        path: x.href ?? d.seo.canonicalPath + "/" + x.slug,
+        label: x.title,
+        text: x.description + " " + x.category,
+      })),
+    ),
+  ];
   const ref = useRef(null),
     [query, set] = useState("");
-  const matches = links.filter((x) =>
+  const unique = new Map(links.map((x) => [x.path, x]));
+  const matches = [...unique.values()].filter((x) =>
     [x.label, x.text]
       .join(" ")
       .toLowerCase()

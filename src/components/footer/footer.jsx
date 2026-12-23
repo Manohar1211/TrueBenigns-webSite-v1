@@ -1,13 +1,13 @@
+import { BrandImage } from "../shared/shared";
+import useDynamicData from "../../hooks/useDynamicData";
 import images from "../../data/images";
 import { Link } from "react-router-dom";
 import { Social } from "../shared/shared";
 import { Form } from "../forms/forms";
-import company from "../../data/company.json";
-import navigation from "../../data/navigation.json";
-import services from "../../data/services.json";
-import footer from "../../data/footer.json";
 import "./footer.css";
 export function ContactInfo() {
+  const { company } = useDynamicData();
+
   return (
     <div className="tb-contact">
       <p>
@@ -24,6 +24,8 @@ export function ContactInfo() {
   );
 }
 export default function Footer() {
+  const { company, navigation, services, footer } = useDynamicData();
+
   return (
     <footer
       className="tb-footer"
@@ -33,7 +35,7 @@ export default function Footer() {
         <div className="tb-columns">
           <div className="tb-flow">
             <Link className="tb-navbar-brand-name" to="/">
-              <img width="36" src={company.mark} alt="" />
+              <BrandImage width="36" src={company.mark} alt="" />
               {company.name}
             </Link>
             <p>{footer.summary}</p>
@@ -50,35 +52,40 @@ export default function Footer() {
           </div>
           <nav aria-label="Footer">
             <h3>{footer.explore}</h3>
-            {navigation.links.map((x) => (
+            {(footer.links ?? navigation.links).map((x) => (
               <Link to={x.path} key={x.id}>
                 {x.label}
               </Link>
             ))}
-            <Link to="/careers">Careers</Link>
-            <Link to="/contact">Contact Us</Link>
+            {!footer.links && (
+              <>
+                <Link to="/careers">Careers</Link>
+                <Link to="/contact">Contact Us</Link>
+              </>
+            )}
           </nav>
           <nav aria-label="Services">
-            <h3>{services.title}</h3>
+            <h3>{footer.servicesTitle ?? services.title}</h3>
             {services.items
               .filter((x) => x.footer)
               .map((x) => (
-                <Link key={x.id} to={"/services/" + x.slug}>
+                <Link key={x.id} to={x.href ?? "/services/" + x.slug}>
                   {x.title}
                 </Link>
               ))}
           </nav>
           <div>
-            <h3>{company.legalName}</h3>
+            <h3>{footer.contactTitle ?? company.legalName}</h3>
             <ContactInfo />
           </div>
         </div>
         <div className="tb-row tb-between">
           <small>
-            © {new Date().getFullYear()} {company.name}
+            {footer.copyright ??
+              "© " + new Date().getFullYear() + " " + company.name}
           </small>
           {footer.legal.map((x) => (
-            <Link key={x.path} to={x.path}>
+            <Link key={x.id ?? x.path} to={x.path}>
               {x.label}
             </Link>
           ))}

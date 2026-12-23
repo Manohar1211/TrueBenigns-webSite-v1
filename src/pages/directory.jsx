@@ -1,3 +1,4 @@
+import useDynamicData from "../hooks/useDynamicData";
 import { useState } from "react";
 import Gallery from "../components/collection/Gallery";
 import { Accordion } from "../components/faq/faq";
@@ -14,12 +15,11 @@ import { Process, Why } from "../components/process/process";
 import { Enquire } from "../components/forms/forms";
 import { Chapter } from "../components/story/story";
 import FAQ from "../components/faq/faq";
-import services from "../data/services.json";
-import team from "../data/team.json";
-import events from "../data/events.json";
 import NotFound from "./notfound";
-const catalogs = { services, team, events };
+
 function Detail({ data, x }) {
+  const { services, events, team } = useDynamicData();
+
   const [now] = useState(Date.now);
   const fields =
     data === services
@@ -68,7 +68,7 @@ function Detail({ data, x }) {
             <h3>Agenda</h3>
             <ol className="tb-list">
               {x.agenda?.map((a, i) => (
-                <li key={a}>
+                <li key={a + i}>
                   {i + 1}. {a}
                 </li>
               ))}
@@ -81,6 +81,9 @@ function Detail({ data, x }) {
           </>
         )}
       </Section>
+      {data === events && x.gallery && (
+        <Gallery items={x.gallery} title={x.title} />
+      )}
       {data === services && <Process />}
       <Section title={data.related}>
         <Cards
@@ -95,7 +98,7 @@ function Detail({ data, x }) {
             .slice(0, 3)}
         />
       </Section>
-      {data === services && (
+      {data === services && x.solution && x.benefits && (
         <Section title="Common questions">
           <Accordion
             items={[
@@ -120,11 +123,13 @@ function Detail({ data, x }) {
   );
 }
 export default function Directory({ kind }) {
+  const { services, events, team } = useDynamicData();
+
   const { slug } = useParams(),
-    data = catalogs[kind],
+    data = { services, team, events }[kind],
     items = data.items || [];
   if (slug) {
-    const x = items.find((x) => x.slug === slug);
+    const x = items.find((x) => x.slug === slug || String(x.id) === slug);
     return x ? <Detail data={data} x={x} /> : <NotFound />;
   }
   const featured = items.filter((x) => x.featured);
@@ -133,7 +138,13 @@ export default function Directory({ kind }) {
       <PageHero data={data} />
       {(data === events || data === team) && (
         <Gallery
-          title={data === events ? "Sample event gallery" : "Workplace culture"}
+          title={
+            data === events
+              ? events.managed
+                ? "Event gallery"
+                : "Sample event gallery"
+              : "Workplace culture"
+          }
           items={items.slice(0, 4)}
         />
       )}

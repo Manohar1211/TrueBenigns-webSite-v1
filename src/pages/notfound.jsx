@@ -1,7 +1,9 @@
+import useDynamicData from "../hooks/useDynamicData";
 import data from "../data/notfound.json";
-import home from "../data/home.json";
 import { PageHero, Section, Action } from "../components/shared/shared";
 export default function NotFound() {
+  const { home } = useDynamicData();
+
   return (
     <>
       <PageHero data={data} />

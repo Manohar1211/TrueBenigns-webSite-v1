@@ -1,5 +1,5 @@
+import useDynamicData from "../hooks/useDynamicData";
 import { useEffect } from "react";
-import company from "../data/company.json";
 import settings from "../data/settings.json";
 
 function updateMeta(attribute, key, content) {
@@ -15,6 +15,8 @@ function updateMeta(attribute, key, content) {
 }
 
 export default function SEO({ data = {} }) {
+  const { company } = useDynamicData();
+
   useEffect(() => {
     const title = data.title || settings.application.name;
 
@@ -104,7 +106,7 @@ export default function SEO({ data = {} }) {
     });
     document.head.append(script);
     return () => script.remove();
-  }, [data]);
+  }, [data, company.name, company.mark]);
 
   return null;
 }

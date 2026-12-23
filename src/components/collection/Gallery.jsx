@@ -51,8 +51,8 @@ export default function Gallery({ items, title }) {
             <X />
           </button>
         </div>
-        <SmartImage image={items[index].image} />
-        <p aria-live="polite">{items[index].title}</p>
+        <SmartImage image={(items[index] ?? items[0]).image} />
+        <p aria-live="polite">{(items[index] ?? items[0]).title}</p>
       </dialog>
     </Section>
   );

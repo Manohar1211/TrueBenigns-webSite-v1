@@ -1,9 +1,8 @@
+import useDynamicData from "../../hooks/useDynamicData";
 import { submitDemo } from "../../utils/formService";
 import { useEffect, useRef, useState, useId } from "react";
 import { X } from "lucide-react";
 import contact from "../../data/contact.json";
-import footer from "../../data/footer.json";
-import services from "../../data/services.json";
 import "./forms.css";
 const fields = {
   name: ["Full name", "text", 2, 80],
@@ -34,6 +33,8 @@ function validate(key, value) {
     return "Enter 7 to 15 phone digits.";
 }
 export function Form({ mode = "contact", selection }) {
+  const { footer, services } = useDynamicData();
+
   const small = mode === "newsletter";
   const keys = small
     ? ["email"]

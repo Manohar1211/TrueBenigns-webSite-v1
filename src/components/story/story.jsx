@@ -1,4 +1,5 @@
-import story from "../../data/ourstory.json";
+import NotFound from "../../pages/notfound";
+import useDynamicData from "../../hooks/useDynamicData";
 import {
   Action,
   Section,
@@ -9,7 +10,10 @@ import {
 } from "../shared/shared";
 import "./story.css";
 export function Chapter({ index }) {
+  const { story } = useDynamicData();
+
   const x = story.chapters[index];
+  if (!x) return null;
   return (
     <Section>
       <div
@@ -30,7 +34,10 @@ export function Chapter({ index }) {
     </Section>
   );
 }
-export default function Story({ chapter }) {
+export default function Story({ chapter: route }) {
+  const { story } = useDynamicData();
+  const chapter = route && story.chapters.find((x) => x?.id === route.id);
+  if (route && !chapter) return <NotFound />;
   return (
     <>
       <PageHero data={chapter || story} parent={chapter && story} />
@@ -55,7 +62,7 @@ export default function Story({ chapter }) {
         <Section title={story.galleryTitle}>
           <div className="grid-3">
             {story.gallery.map((x) => (
-              <div key={x.src} data-aos="zoom-in">
+              <div key={x.id ?? x.src} data-aos="zoom-in">
                 <SmartImage image={x} />
               </div>
             ))}

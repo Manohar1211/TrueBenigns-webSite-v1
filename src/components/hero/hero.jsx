@@ -1,13 +1,15 @@
+import useDynamicData from "../../hooks/useDynamicData";
 import SocialMark from "../shared/SocialMark";
 import { useState, useEffect, useRef } from "react";
 import { Play, Pause, ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { Action, SmartImage } from "../shared/shared";
-import home from "../../data/home.json";
-import company from "../../data/company.json";
 import "./hero.css";
 export default function Hero() {
-  const [index, set] = useState(0);
-  const slides = home.slides?.length ? home.slides : [home],
+  const { home, company } = useDynamicData();
+
+  const [position, set] = useState(0);
+  const slides = home.slides,
+    index = position < slides.length ? position : 0,
     slide = slides[index];
   const move = (n) => set((index + n + slides.length) % slides.length);
   const [paused, pause] = useState(false),
@@ -19,7 +21,14 @@ export default function Hero() {
     let timer;
     function schedule() {
       clearInterval(timer);
-      if (!motion.matches && !document.hidden && !paused && !focus && !hover)
+      if (
+        slides.length > 1 &&
+        !motion.matches &&
+        !document.hidden &&
+        !paused &&
+        !focus &&
+        !hover
+      )
         timer = setInterval(() => set((i) => (i + 1) % slides.length), 7000);
     }
     schedule();
@@ -31,6 +40,7 @@ export default function Hero() {
       motion.removeEventListener("change", schedule);
     };
   }, [paused, hover, focus, slides.length]);
+  if (!slide) return null;
   return (
     <section
       className="tb-hero"
@@ -46,7 +56,11 @@ export default function Hero() {
       }}
     >
       {slides.map((x, i) => (
-        <div key={x.title} className="tb-scene" aria-hidden={index !== i}>
+        <div
+          key={x.id ?? x.title}
+          className="tb-scene"
+          aria-hidden={index !== i}
+        >
           <SmartImage
             image={x.image}
             loading={i ? "lazy" : "eager"}
@@ -58,14 +72,14 @@ export default function Hero() {
       ))}
       <aside className="tb-social">
         {company.socialLinks.map((x) => (
-          <a key={x.label} href={x.href} aria-label={x.label}>
+          <a key={x.id ?? x.label} href={x.href} aria-label={x.label}>
             <SocialMark label={x.label} />
           </a>
         ))}
       </aside>
       <div className="container tb-stage">
         <div className="tb-copy">
-          <div className="tb-label">{home.label}</div>
+          <div className="tb-label">{slide.label ?? home.label}</div>
           <div key={index} aria-live="polite">
             <h1>
               {slide.title}
@@ -76,9 +90,11 @@ export default function Hero() {
             <p>{slide.description}</p>
           </div>
           <div className="tb-actions">
-            <Action to="/services">{home.actions.services}</Action>
-            <Action secondary to="/contact">
-              {home.actions.contact}
+            <Action to={slide.buttonUrl ?? "/services"}>
+              {slide.buttonText ?? home.actions.services}
+            </Action>
+            <Action secondary to={slide.secondaryButtonUrl ?? "/contact"}>
+              {slide.secondaryButtonText ?? home.actions.contact}
             </Action>
           </div>
         </div>
